@@ -1,0 +1,15 @@
+name: preview-test-app
+region: fra
+
+services:
+  - name: web
+    github:
+      repo: FThelin/preview-test-app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    http_port: 80
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    instance_count: 1
+    routes:
+      - path: /

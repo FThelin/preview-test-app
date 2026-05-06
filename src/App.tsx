@@ -1,5 +1,5 @@
 const App = () => {
-  return <div>Hello DO</div>;
+  return <div>Hello GH Actions</div>;
 };
 
 export default App;
