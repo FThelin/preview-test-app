@@ -1,0 +1,13 @@
+name: Preview Workflow
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print message
+        run: echo "PR detected 🚀"
