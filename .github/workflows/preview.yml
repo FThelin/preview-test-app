@@ -7,24 +7,20 @@ on:
 permissions:
   pull-requests: write
   issues: write
+  contents: read
 
 jobs:
   preview:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Comment on PR
-        uses: actions/github-script@v7
-        with:
-          script: |
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: `Preview workflow kördes ✅
+      - name: Checkout repo
+        uses: actions/checkout@v4
 
-            Senare kommer denna kommentar innehålla:
-            - preview-länk
-            - enkel sammanfattning
-            - testchecklista`
-            })
+      - name: Install doctl
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DO_PREVIEW }}
+
+      - name: Test DigitalOcean connection
+        run: doctl apps list
